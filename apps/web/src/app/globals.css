@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Background scale ───────────────────────── */
+    --bg-base: #030712;
+    --bg-surface: #0a0f1e;
+    --bg-card: #0d1526;
+    --bg-elevated: #111d35;
+    --bg-hover: #162040;
+    --bg-active: #1a2850;
+
+    /* ── Border colors ──────────────────────────── */
+    --border-primary: rgba(255, 255, 255, 0.08);
+    --border-secondary: rgba(255, 255, 255, 0.04);
+    --border-focus: #3b82f6;
+
+    /* ── Text colors ────────────────────────────── */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    --text-inverse: #030712;
+
+    /* ── Blue palette ───────────────────────────── */
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+
+    /* ── Agent colors ───────────────────────────── */
+    --agent-claude: #ff6b35;
+    --agent-gpt: #10b981;
+    --agent-gemini: #a855f7;
+    --agent-cursor: #3b82f6;
+    --agent-human: #64748b;
+
+    /* ── Semantic colors ────────────────────────── */
+    --semantic-green: #22c55e;
+    --semantic-red: #ef4444;
+    --semantic-amber: #f59e0b;
+
+    /* ── Accent ─────────────────────────────────── */
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-muted: rgba(59, 130, 246, 0.15);
+
+    /* ── Shadows ────────────────────────────────── */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.4);
+
+    /* ── Spacing / Layout ───────────────────────── */
+    --sidebar-width: 16rem;
+    --header-height: 3.5rem;
+    --toolbar-height: 3rem;
+    --canvas-padding: 1.5rem;
+
+    /* ── Radius ──────────────────────────────────── */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+
+    /* ── Transitions ─────────────────────────────── */
+    --transition-fast: 150ms;
+    --transition-normal: 200ms;
+    --transition-slow: 300ms;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border-primary);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Scrollbar styling ───────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+}
+
+@layer utilities {
+  /* ── Glass effect ─────────────────────────────── */
+  .glass {
+    background: rgba(13, 21, 38, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-primary);
+  }
+
+  /* ── Agent ring colors ────────────────────────── */
+  .ring-agent-claude {
+    --tw-ring-color: var(--agent-claude);
+  }
+
+  .ring-agent-gpt {
+    --tw-ring-color: var(--agent-gpt);
+  }
+
+  .ring-agent-gemini {
+    --tw-ring-color: var(--agent-gemini);
+  }
+
+  .ring-agent-cursor {
+    --tw-ring-color: var(--agent-cursor);
+  }
+
+  .ring-agent-human {
+    --tw-ring-color: var(--agent-human);
+  }
+
+  /* ── Focus visible ────────────────────────────── */
+  .focus-ring {
+    @apply outline-none ring-2 ring-offset-2 ring-offset-bg-base ring-blue-500;
+  }
+
+  /* ── Text balance ─────────────────────────────── */
+  .text-balance {
+    text-wrap: balance;
+  }
+}

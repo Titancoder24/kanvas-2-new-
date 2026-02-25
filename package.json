@@ -1,0 +1,19 @@
+{
+  "name": "kanvas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @kanvas/web dev",
+    "build": "pnpm --filter @kanvas/web build",
+    "start": "pnpm --filter @kanvas/web start",
+    "lint": "pnpm --filter @kanvas/web lint",
+    "type-check": "pnpm --filter @kanvas/web type-check",
+    "clean": "pnpm -r exec rm -rf node_modules .next .turbo out dist",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\""
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.15.4"
+}
